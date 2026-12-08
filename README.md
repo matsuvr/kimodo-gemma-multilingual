@@ -6,7 +6,7 @@ license: mit
 ---
 # Kimodo Gemma Multilingual
 
-日本語や多言語の自然文から、キャラクターのモーションを提案する最小構成のCPU推論実装です。
+日本語や多言語の自然文から、Kimodoを使って、キャラクターのモーションを提案する最小構成のCPU推論実装です。KimodoはLlama3をLLM2Vecで使っていたところ、EmbeddingGemma 2を使ってベクトルを生成することで、EmbeddingGemma 2の多言語能力を利用することが出来ます。
 
 ```text
 自然文 → EmbeddingGemma 2 (GGUF, 768次元)
