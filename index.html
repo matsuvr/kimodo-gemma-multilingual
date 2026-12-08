@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kimodo × EmbeddingGemma 2</title>
+<style>
+:root{color-scheme:dark;background:#101925;color:#e7edf3;font-family:system-ui,sans-serif}
+body{margin:0}main{max-width:1100px;margin:auto;padding:32px 20px}
+header{margin-bottom:24px}h1{font-size:clamp(1.7rem,4vw,2.6rem);margin:0 0 8px}
+p{line-height:1.7;color:#b9cbd9}a{color:#73d4de}.grid{display:grid;grid-template-columns:minmax(280px,340px) 1fr;gap:20px}
+section{background:#182536;border:1px solid #364a5d;border-radius:12px;padding:20px}
+label{display:block;font-weight:600;margin-top:14px}textarea,select,input,button{font:inherit}
+textarea,select,input{box-sizing:border-box;width:100%;background:#101925;color:inherit;border:1px solid #536a80;border-radius:6px;padding:10px;margin-top:6px}
+textarea{resize:vertical;min-height:100px}button{border:0;border-radius:8px;padding:12px 16px;cursor:pointer;background:#63cbd4;color:#10212e;font-weight:700}
+button:disabled{opacity:.45;cursor:not-allowed}#generate{width:100%;margin-top:20px}
+.examples{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.examples button{font-size:.8rem;padding:7px;background:#294155;color:#dce8ee}
+canvas{display:block;width:100%;height:auto;aspect-ratio:768/480;border-radius:8px;background:#101925}
+progress{width:100%;margin-top:12px;accent-color:#63cbd4}#status{min-height:3em;font-size:.9rem;overflow-wrap:anywhere}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.controls button{background:#294155;color:#e7edf3}
+small{color:#b9cbd9}footer{margin-top:20px;font-size:.85rem}
+@media(max-width:740px){.grid{grid-template-columns:1fr}main{padding:20px 12px}}
+</style>
+</head>
+<body><main>
+<header><h1>Kimodo × EmbeddingGemma 2</h1><p>日本語の自然文から、SOMA30のモーションを提案します。</p></header>
+<div class="grid">
+<section>
+<label for="prompt">動きの説明</label>
+<textarea id="prompt" maxlength="1000">うれしくてつい足取りが弾む</textarea>
+<div class="examples"><button type="button">軽く会釈する</button><button type="button">右手を振ってあいさつする</button><button type="button">足取りが弾む</button></div>
+<label for="seconds">長さ（秒）</label><select id="seconds"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+<label for="steps">デノイズ回数</label><select id="steps"><option value="20" selected>20（試用）</option><option>50</option><option value="100">100（推奨）</option></select>
+<label for="seed">乱数シード</label><input id="seed" type="number" min="0" max="2147483647" step="1" value="0">
+<button id="generate">モーションを提案</button>
+<progress id="progress" max="100" value="0"></progress><div id="status" role="status" aria-live="polite">入力して「モーションを提案」を押してください。</div>
+<small>初回は約1.5GBのモデルをダウンロードします。PC版 Chrome / Edge、空きメモリ8GB以上を推奨します。推論はブラウザー内で行い、入力文をサーバーへ送信しません。</small>
+</section>
+<section><canvas id="preview" width="768" height="480" aria-label="SOMA30の二方向からの骨格プレビュー"></canvas>
+<div class="controls"><button id="replay" disabled>最初から再生</button><button id="download" disabled>モーションデータ（JSON）を保存</button></div>
+<p>実際のモデル出力から関節位置を復元して表示します。足滑りなどが生じる場合があります。</p></section>
+</div>
+<footer><a href="https://huggingface.co/matsuxr/kimodo-gemma-multilingual">モデル・ライセンス</a> ・ <a href="https://github.com/matsuvr/kimodo-gemma-multilingual">推論実装</a></footer>
+</main><script type="module" src="./motion.js"></script></body>
+</html>

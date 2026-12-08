@@ -1,7 +1,7 @@
 ---
 title: Kimodo Gemma Multilingual
-sdk: docker
-app_port: 7860
+sdk: static
+app_file: index.html
 license: mit
 ---
 # Kimodo Gemma Multilingual
@@ -32,14 +32,17 @@ python inference.py "うれしくてつい足取りが弾む" --seconds 4 --step
 
 出力のNPZには各フレームのルート位置・グローバル6D回転・足接地（`pose`, T×187）、基準関節位置（`reference`, 30×3）、復元済みの関節位置（`joints`, T×30×3）、フレームレート、親関節インデックスを収録します。Yが上方向で、長さの単位はメートルです。
 
-## デモ
+## ブラウザーで試す
+
+[Hugging Face Spaces](https://huggingface.co/spaces/matsuxr/kimodo-gemma-multilingual) では、WllamaとONNX Runtime Webを使い、同じGGUF・ONNXモデルをブラウザー内で実行します。骨格アニメーションの再生とモーションデータ（JSON）の保存ができます。サーバー側の推論処理はありません。
+
+初回は約1.5GBのモデルを読み込むため、PC版ChromeまたはEdgeと空きメモリ8GB以上を推奨します。手元でデモを起動する場合は、次のコマンドを実行し、 http://localhost:8000 を開きます。
 
 ```sh
-docker build -t kimodo-demo .
-docker run --rm -p 7860:7860 kimodo-demo
+python -m http.server 8000 --bind 127.0.0.1
 ```
 
-ブラウザーで http://localhost:7860 を開くと、自然文の入力、骨格動画の再生、NPZの保存ができます。無料CPU環境のデモでは短い試用に20ステップを選べます。品質を重視する場合は100ステップを選んでください。出力は編集前のモーション案であり、足滑りなどが生じる場合があります。
+デモでは短い試用に20ステップを選べます。品質を重視する場合は100ステップを選んでください。出力は編集前のモーション案であり、足滑りなどが生じる場合があります。
 
 ## ライセンス
 

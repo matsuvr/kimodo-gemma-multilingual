@@ -1,0 +1,11 @@
+# Allowlist: inference code, browser demo, tests and documentation.
+*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/THIRD_PARTY.md
+!/inference.py
+!/index.html
+!/motion.js
+!/requirements.txt
+!/test_inference.py
