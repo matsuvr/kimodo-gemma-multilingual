@@ -6,7 +6,7 @@ license: mit
 ---
 # Kimodo Gemma Multilingual
 
-日本語や多言語の自然文から、キャラクターのモーションを提案する最小構成のCPU推論実装です。学習コードやC#の組み込みコードは含みません。
+日本語や多言語の自然文から、キャラクターのモーションを提案する最小構成のCPU推論実装です。
 
 ```text
 自然文 → EmbeddingGemma 2 (GGUF, 768次元)
@@ -17,7 +17,6 @@ license: mit
 
 - [公開モデル](https://huggingface.co/matsuxr/kimodo-gemma-multilingual)
 - [ブラウザーで試す](https://huggingface.co/spaces/matsuxr/kimodo-gemma-multilingual)
-- [AvaAvaDance](https://github.com/matsuvr/AvaAvaDance)（C#の組み込み先）
 
 ## 実行
 
